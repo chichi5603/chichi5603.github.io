@@ -1,4 +1,4 @@
-/* 由 build-static.js 生成：真实资料与作品清单 */
+/* 由本地管理页保存：真实资料与作品清单 */
 window.__PORTFOLIO_SEED__ = {
   "profile": {
     "id": "me",
@@ -39,17 +39,17 @@ window.__PORTFOLIO_SEED__ = {
   },
   "videos": [
     {
-      "id": "vmxfkjcvstq0xl",
-      "title": "喜茶",
+      "id": "vmxfkjm19gp8uk",
+      "title": "旅拍婚礼",
       "category": "ai",
       "desc": "",
       "year": "2026",
       "tools": [],
-      "duration": 21.339002,
-      "poster": "assets/posters/w06.jpg",
-      "url": "assets/videos/w06.mp4",
-      "order": 8,
-      "pinned": true
+      "duration": 60.812993,
+      "poster": "assets/posters/w10.jpg",
+      "url": "assets/videos/w10.mp4",
+      "order": 12,
+      "pinned": false
     },
     {
       "id": "vmxfkjddr19bjh",
@@ -61,8 +61,8 @@ window.__PORTFOLIO_SEED__ = {
       "duration": 44.813991,
       "poster": "assets/posters/w07.jpg",
       "url": "assets/videos/w07.mp4",
-      "order": 7,
-      "pinned": true
+      "order": 11,
+      "pinned": false
     },
     {
       "id": "vmxfkjdilsrav8",
@@ -74,34 +74,73 @@ window.__PORTFOLIO_SEED__ = {
       "duration": 33.088005,
       "poster": "assets/posters/w08.jpg",
       "url": "assets/videos/w08.mp4",
+      "order": 10,
+      "pinned": false
+    },
+    {
+      "id": "vmxfkshmxp1u20",
+      "title": "穿越质子能量革命",
+      "category": "live",
+      "desc": "",
+      "year": "2026",
+      "tools": [],
+      "duration": 20.155011,
+      "poster": "assets/posters/w03.jpg",
+      "url": "assets/videos/w03.mp4",
+      "order": 9,
+      "pinned": false
+    },
+    {
+      "id": "vmxfksh48hdvfl",
+      "title": "穿越华夏青铜时代之门",
+      "category": "live",
+      "desc": "",
+      "year": "2026",
+      "tools": [],
+      "duration": 19.388005,
+      "poster": "assets/posters/w02.jpg",
+      "url": "assets/videos/w02.mp4",
+      "order": 8,
+      "pinned": false
+    },
+    {
+      "id": "vmxfkshrypxbdc",
+      "title": "青年AIGC大赛宣传片",
+      "category": "live",
+      "desc": "",
+      "year": "2026",
+      "tools": [],
+      "duration": 188.035193,
+      "poster": "assets/posters/w04.jpg",
+      "url": "assets/videos/w04.mp4",
+      "order": 7,
+      "pinned": false
+    },
+    {
+      "id": "vmxfksgatwkahl",
+      "title": "宣传 · 湛蓝",
+      "category": "live",
+      "desc": "",
+      "year": "2026",
+      "tools": [],
+      "duration": 150.371995,
+      "poster": "assets/posters/w01.jpg",
+      "url": "assets/videos/w01.mp4",
       "order": 6,
-      "pinned": true
+      "pinned": false
     },
     {
-      "id": "vmxfkjkc1uc5h1",
-      "title": "理想的附近",
+      "id": "vmxfkjcvstq0xl",
+      "title": "喜茶",
       "category": "ai",
       "desc": "",
       "year": "2026",
       "tools": [],
-      "duration": 72.516009,
-      "poster": "assets/posters/w09.jpg",
-      "url": "assets/videos/w09.mp4",
+      "duration": 21.339002,
+      "poster": "assets/posters/w06.jpg",
+      "url": "assets/videos/w06.mp4",
       "order": 5,
-      "pinned": true
-    },
-    {
-      "id": "vmxfkjm19gp8uk",
-      "title": "旅拍婚礼",
-      "category": "ai",
-      "desc": "",
-      "year": "2026",
-      "tools": [],
-      "duration": 60.812993,
-      "poster": "assets/posters/w10.jpg",
-      "url": "assets/videos/w10.mp4",
-      "order": 4,
-      "pinned": true
+      "pinned": false
     },
     {
       "id": "vmxfkjrwcx6yn1",
@@ -113,8 +152,21 @@ window.__PORTFOLIO_SEED__ = {
       "duration": 57.167007,
       "poster": "assets/posters/w11.jpg",
       "url": "assets/videos/w11.mp4",
+      "order": 4,
+      "pinned": false
+    },
+    {
+      "id": "vmxfkmjcd65wub",
+      "title": "动态遮挡实体标题",
+      "category": "ai",
+      "desc": "",
+      "year": "2026",
+      "tools": [],
+      "duration": 15.071995,
+      "poster": "assets/posters/w05.jpg",
+      "url": "assets/videos/w05.mp4",
       "order": 3,
-      "pinned": true
+      "pinned": false
     },
     {
       "id": "vmxfkjsy1c6mwl",
@@ -130,69 +182,17 @@ window.__PORTFOLIO_SEED__ = {
       "pinned": false
     },
     {
-      "id": "vmxfkmjcd65wub",
-      "title": "动态遮挡实体标题",
+      "id": "vmxfkjkc1uc5h1",
+      "title": "理想的附近",
       "category": "ai",
       "desc": "",
       "year": "2026",
       "tools": [],
-      "duration": 15.071995,
-      "poster": "assets/posters/w05.jpg",
-      "url": "assets/videos/w05.mp4",
-      "order": 9,
+      "duration": 72.516009,
+      "poster": "assets/posters/w09.jpg",
+      "url": "assets/videos/w09.mp4",
+      "order": 1,
       "pinned": false
-    },
-    {
-      "id": "vmxfksgatwkahl",
-      "title": "宣传 · 湛蓝",
-      "category": "live",
-      "desc": "",
-      "year": "2026",
-      "tools": [],
-      "duration": 150.371995,
-      "poster": "assets/posters/w01.jpg",
-      "url": "assets/videos/w01.mp4",
-      "order": 13,
-      "pinned": false
-    },
-    {
-      "id": "vmxfksh48hdvfl",
-      "title": "穿越华夏青铜时代之门",
-      "category": "live",
-      "desc": "",
-      "year": "2026",
-      "tools": [],
-      "duration": 19.388005,
-      "poster": "assets/posters/w02.jpg",
-      "url": "assets/videos/w02.mp4",
-      "order": 12,
-      "pinned": true
-    },
-    {
-      "id": "vmxfkshmxp1u20",
-      "title": "穿越质子能量革命",
-      "category": "live",
-      "desc": "",
-      "year": "2026",
-      "tools": [],
-      "duration": 20.155011,
-      "poster": "assets/posters/w03.jpg",
-      "url": "assets/videos/w03.mp4",
-      "order": 11,
-      "pinned": true
-    },
-    {
-      "id": "vmxfkshrypxbdc",
-      "title": "青年AIGC大赛宣传片",
-      "category": "live",
-      "desc": "",
-      "year": "2026",
-      "tools": [],
-      "duration": 188.035193,
-      "poster": "assets/posters/w04.jpg",
-      "url": "assets/videos/w04.mp4",
-      "order": 10,
-      "pinned": true
     }
   ],
   "resume": null

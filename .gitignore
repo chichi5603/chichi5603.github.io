@@ -3,6 +3,12 @@ serve.js
 start.bat
 stop.bat
 
+# 本地管理页（只在自己电脑运行，不能让访客看到）
+admin.html
+admin-server.js
+start-admin.bat
+data/seed.js.bak
+
 # 系统与编辑器杂项
 .DS_Store
 Thumbs.db
