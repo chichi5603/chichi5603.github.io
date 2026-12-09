@@ -271,7 +271,7 @@
     }).join('');
   }
 
-  function catLabel(cat) { return cat === 'ai' ? 'AI 生成' : '实拍'; }
+  function catLabel(cat) { return cat === 'ai' ? 'AI 生成' : '实拍/AE'; }
 
   function visibleVideos() {
     return state.filter === 'all' ? state.videos : state.videos.filter(function (v) { return v.category === state.filter; });
@@ -650,7 +650,7 @@
   function openUploadDialog() {
     openDialog('上传视频作品', [
       { name: 'category', type: 'select', label: '分类', value: state.filter === 'live' ? 'live' : 'ai',
-        options: [{ value: 'ai', label: 'AI 生成' }, { value: 'live', label: '实拍' }] },
+        options: [{ value: 'ai', label: 'AI 生成' }, { value: 'live', label: '实拍/AE' }] },
       { name: 'drop', type: 'file', label: '视频文件', accept: 'video/*', hint: '支持 MP4 / MOV / WebM，可一次选多个；封面会自动从视频中抽取' }
     ], function (vals, form) {
       var input = form.querySelector('input[name="drop"]');
@@ -714,7 +714,7 @@
       { name: 'url', type: 'url', label: '视频链接', value: '', hint: '支持 Bilibili、YouTube、Vimeo 链接，或可直接播放的 MP4 地址' },
       { type: 'row', children: [
         { name: 'category', type: 'select', label: '分类', value: state.filter === 'live' ? 'live' : 'ai',
-          options: [{ value: 'ai', label: 'AI 生成' }, { value: 'live', label: '实拍' }] },
+          options: [{ value: 'ai', label: 'AI 生成' }, { value: 'live', label: '实拍/AE' }] },
         { name: 'year', label: '年份', value: String(new Date().getFullYear()) }
       ]},
       { name: 'desc', type: 'textarea', rows: 3, label: '作品说明', value: '' },
@@ -750,7 +750,7 @@
       { name: 'title', label: '标题', value: v.title },
       { type: 'row', children: [
         { name: 'category', type: 'select', label: '分类', value: v.category,
-          options: [{ value: 'ai', label: 'AI 生成' }, { value: 'live', label: '实拍' }] },
+          options: [{ value: 'ai', label: 'AI 生成' }, { value: 'live', label: '实拍/AE' }] },
         { name: 'year', label: '年份', value: v.year || '' }
       ]},
       { name: 'desc', type: 'textarea', rows: 4, label: '作品说明', value: v.desc || '', hint: '建议写清：创作背景、你的角色、使用流程、成果数据' },
