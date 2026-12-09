@@ -124,6 +124,20 @@
     });
   }
 
+  /* ---------- 首屏：跟随鼠标的柔光 ---------- */
+  function initHeroSpot() {
+    if (reduced) return;
+    var hero = document.getElementById('hero');
+    if (!hero) return;
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(2) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(2) + '%');
+      hero.classList.add('is-hover');
+    }, { passive: true });
+    hero.addEventListener('mouseleave', function () { hero.classList.remove('is-hover'); });
+  }
+
   /* ---------- 导航当前区块高亮 ---------- */
   function initNav() {
     var links = Array.prototype.slice.call(document.querySelectorAll('#navLinks a'));
@@ -151,6 +165,7 @@
     initScroll();
     initCursor();
     initMagnetic();
+    initHeroSpot();
     initNav();
     Motion.observe();
   };

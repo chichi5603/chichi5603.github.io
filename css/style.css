@@ -648,3 +648,87 @@ video::-webkit-media-controls-panel .download-button { display: none !important;
 [data-action="open-resume"],
 .nav-links a[href="#resume"],
 #resume { display: none !important; }
+
+
+/* =========================================================
+ * 首屏改版：拼音大标题 + 设计字体 + 动效增强
+ * ========================================================= */
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel.ttf") format("truetype");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../assets/fonts/BodoniModa.ttf") format("truetype");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("../assets/fonts/Unbounded.ttf") format("truetype");
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+
+:root { --font-display: "Cinzel", "Bodoni Moda", "Times New Roman", serif; }
+
+/* 跟随鼠标的柔光 */
+.hero-spot {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(560px 560px at var(--mx, 62%) var(--my, 42%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%);
+  opacity: 0; transition: opacity 0.9s var(--ease);
+}
+.hero.is-hover .hero-spot { opacity: 1; }
+
+/* 拼音大标题：逐字从遮罩里升起 + 渐变流光 */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 9vw, 7.2rem);
+  font-weight: 600; letter-spacing: 0.05em; line-height: 1.02;
+  text-transform: uppercase; margin: 0;
+}
+.ht-word { display: inline-block; white-space: nowrap; }
+.ht-gap { display: inline-block; width: 0.3em; }
+.ht-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0 0.16em; margin: -0.06em 0 -0.16em; }
+.ht-ch {
+  display: inline-block;
+  background-image: linear-gradient(115deg, var(--text) 32%, var(--accent) 50%, var(--text) 68%);
+  background-size: 240% 100%; background-position: 0% 50%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  transform: translateY(118%);
+  animation: htIn 1.1s var(--ease) forwards, htShine 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 60ms + 160ms), calc(var(--i) * 60ms + 2.4s);
+}
+@keyframes htIn { to { transform: none; } }
+@keyframes htShine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.hero-title:hover .ht-ch { filter: brightness(1.18); }
+
+/* 中文名与身份 */
+.hero-cn { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+.hero-cn-line { width: 40px; height: 1px; background: var(--accent); transform-origin: left; animation: growLine 1s var(--ease) 0.95s both; }
+.hero-cn-name { font-size: 1.16rem; font-weight: 600; letter-spacing: 0.14em; }
+.hero-cn-role { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; color: var(--text-faint); text-transform: uppercase; }
+
+/* 首屏信息与按钮：逐项错峰入场 */
+.hero-meta { animation: none; }
+.hero-meta span { animation: fadeUp 0.85s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 950ms); }
+.hero-actions { animation: none; }
+.hero-actions .btn { animation: fadeUp 0.85s var(--ease) both; }
+.hero-actions .btn:nth-child(1) { animation-delay: 1.2s; }
+.hero-actions .btn:nth-child(2) { animation-delay: 1.3s; }
+
+/* 第二条走马灯：中文关键词，反向滚动 */
+.marquee-2 { bottom: clamp(4px, 1.2vh, 16px); -webkit-mask-image: none; mask-image: none; }
+.marquee-2 .marquee-track { animation: marqueeRev 64s linear infinite; }
+.marquee-2 span {
+  font-family: var(--font-mono); font-size: clamp(0.7rem, 1vw, 0.82rem);
+  letter-spacing: 0.32em; color: var(--text-faint); -webkit-text-stroke: 0; padding: 0 1.4em;
+}
+.marquee-2 em { font-size: 0.66rem; opacity: 0.45; }
+@keyframes marqueeRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-ch { transform: none !important; animation: none !important; }
+  .hero-meta span, .hero-actions .btn { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hero-cn-line { animation: none !important; transform: scaleX(1) !important; }
+}

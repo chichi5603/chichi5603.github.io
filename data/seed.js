@@ -4,6 +4,7 @@ window.__PORTFOLIO_SEED__ = {
     "id": "me",
     "name": "陈锋",
     "enName": "Zephyr",
+    "pinyin": "CHEN FENG",
     "role": "视频创作者 / AIGC 视觉",
     "tagline": "用镜头记录真实，用 AI 拓展想象。正在寻找视频编导、视觉创意相关岗位。",
     "age": "27",

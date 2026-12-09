@@ -51,9 +51,11 @@
 
   <!-- 首屏 -->
   <section class="hero" id="hero">
+    <div class="hero-spot" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <p class="eyebrow"><span class="mono" data-bind="enName">NAME</span><span class="sep"></span><span data-bind="city">中国</span></p>
       <h1 class="hero-title" id="heroTitle">姓名</h1>
+      <p class="hero-cn"><i class="hero-cn-line"></i><span class="hero-cn-name" data-bind="name">姓名</span><span class="hero-cn-role" data-bind="role">PORTFOLIO</span></p>
       <p class="hero-tagline" data-bind="tagline">一句话定位</p>
       <div class="hero-meta" id="heroMeta"></div>
       <div class="hero-actions">
@@ -81,6 +83,18 @@
         </div>
         <div class="marquee-group">
           <span>SHOWREEL</span><em>✦</em><span>AI VIDEO</span><em>✦</em><span>LIVE ACTION</span><em>✦</em><span>EDITING</span><em>✦</em><span>COLOR</span><em>✦</em><span>STORY</span><em>✦</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二条走马灯：中文关键词，反向滚动 -->
+    <div class="marquee marquee-2" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>视频创作</span><em>✦</em><span>AIGC 影像</span><em>✦</em><span>实拍 / AE</span><em>✦</em><span>剪辑</span><em>✦</em><span>调色</span><em>✦</em><span>分镜脚本</span><em>✦</em><span>品牌宣传片</span><em>✦</em>
+        </div>
+        <div class="marquee-group">
+          <span>视频创作</span><em>✦</em><span>AIGC 影像</span><em>✦</em><span>实拍 / AE</span><em>✦</em><span>剪辑</span><em>✦</em><span>调色</span><em>✦</em><span>分镜脚本</span><em>✦</em><span>品牌宣传片</span><em>✦</em>
         </div>
       </div>
     </div>
@@ -164,7 +178,6 @@
       <div class="contact-grid">
         <div class="contact-lead reveal">
           <p class="contact-big">期待与优秀的团队同行。</p>
-          <p class="contact-note">欢迎沟通工作机会或项目合作。</p>
         </div>
         <ul class="contact-list reveal" id="contactList"></ul>
       </div>

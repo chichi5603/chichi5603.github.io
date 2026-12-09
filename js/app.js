@@ -223,20 +223,24 @@
   function renderHero() {
     var p = state.profile;
 
-    // 标题逐字入场
+    // 大标题：拼音逐字从遮罩里升起
     var title = $('#heroTitle');
-    var name = p.name || '姓名';
-    title.setAttribute('aria-label', name);
-    title.innerHTML = name.split('').map(function (ch, i) {
-      return '<span class="ch" style="--i:' + i + '">' + esc(ch) + '</span>';
-    }).join('');
+    var cn = p.name || '姓名';
+    var py = String(p.pinyin || '').trim() || cn;
+    title.setAttribute('aria-label', cn + ' ' + py);
+    var idx = 0;
+    title.innerHTML = py.split(/\s+/).map(function (word) {
+      return '<span class="ht-word">' + word.split('').map(function (ch) {
+        return '<span class="ht-mask"><span class="ht-ch" style="--i:' + (idx++) + '">' + esc(ch) + '</span></span>';
+      }).join('') + '</span>';
+    }).join('<span class="ht-gap"></span>');
 
     var items = [];
     if (p.age) items.push(p.age + ' 岁');
     if (p.school) items.push(p.school + (p.major ? ' · ' + p.major : ''));
     if (p.degree) items.push(p.degree);
     if (p.intent) items.push(p.intent.replace(/^求职意向[:：]\s*/, ''));
-    $('#heroMeta').innerHTML = items.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
+    $('#heroMeta').innerHTML = items.map(function (t, i) { return '<span style="--i:' + i + '">' + esc(t) + '</span>'; }).join('');
   }
 
   function renderAbout() {
