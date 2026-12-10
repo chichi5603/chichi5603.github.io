@@ -732,3 +732,129 @@ video::-webkit-media-controls-panel .download-button { display: none !important;
   .hero-meta span, .hero-actions .btn { opacity: 1 !important; transform: none !important; animation: none !important; }
   .hero-cn-line { animation: none !important; transform: scaleX(1) !important; }
 }
+
+
+/* =========================================================
+ * UI 升级 v2：编辑感细节 + 微交互
+ * ========================================================= */
+
+/* --- 区块标题：细线自左向右画出 + 英文标注 --- */
+.section-head { position: relative; }
+.section-head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--line-strong); transform: scaleX(0); transform-origin: left;
+  transition: transform 1.2s var(--ease) 0.15s;
+}
+.section-head.is-in::after { transform: scaleX(1); }
+.sec-en { margin-left: auto; color: var(--text-faint); letter-spacing: 0.3em; font-size: 0.68rem; }
+.section-head .count { margin-left: 16px; }
+.section-head .edit-chip { margin-left: 16px; }
+
+/* --- 首屏 Scroll 引导 --- */
+.scroll-cue {
+  display: flex; align-items: center; gap: 14px; margin-top: 58px;
+  color: var(--text-faint);
+  animation: fadeUp 0.9s var(--ease) 1.55s backwards;
+}
+.scroll-cue i {
+  position: relative; width: 46px; height: 1px; background: var(--line-strong);
+  overflow: hidden; flex: none;
+}
+.scroll-cue i::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+  background: var(--accent); transform: translateX(-110%);
+  animation: cueSlide 2.4s ease-in-out infinite;
+}
+@keyframes cueSlide {
+  0% { transform: translateX(-110%); }
+  60%, 100% { transform: translateX(280%); }
+}
+
+/* --- 主按钮：流光扫过 + 箭头位移 --- */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34%;
+  background: linear-gradient(105deg, transparent, color-mix(in srgb, var(--bg) 32%, transparent), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.7s var(--ease); pointer-events: none;
+}
+.btn-primary:hover::after { transform: translateX(420%) skewX(-18deg); }
+.btn-primary svg { transition: transform 0.35s var(--ease); }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+/* --- 作品卡片：角标箭头 / 标题下划线 / 边框泛金 / 编号 --- */
+.card-media { transition: border-color 0.4s var(--ease); }
+.card:hover .card-media { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.card-media::after {
+  content: "↗"; position: absolute; right: 14px; top: 12px; z-index: 2;
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 50%; font-size: 0.95rem; color: var(--text);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  opacity: 0; transform: translate(-8px, 8px);
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+.card:hover .card-media::after { opacity: 1; transform: none; }
+.card-title {
+  display: inline;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size 0.5s var(--ease);
+}
+.card:hover .card-title { background-size: 100% 1px; }
+.card-meta { transition: color 0.3s; }
+.card:hover .card-meta { color: var(--accent); }
+
+/* --- 光标：悬停作品封面时变成「播放」圆徽 --- */
+.cursor {
+  transition: opacity 0.3s, border-color 0.3s, background 0.3s,
+    width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease);
+}
+.cursor-label {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 0.72rem; letter-spacing: 0.22em; text-indent: 0.22em;
+  color: var(--accent-ink); opacity: 0; transition: opacity 0.25s;
+}
+.cursor.is-play {
+  width: 84px; height: 84px; margin: -42px 0 0 -42px;
+  background: var(--accent); border-color: transparent;
+}
+.cursor.is-play .cursor-label { opacity: 1; }
+.cursor-dot.is-hide { opacity: 0 !important; }
+
+/* --- 头像：悬停轻微放大提色 --- */
+.portrait img { transition: transform 0.9s var(--ease), filter 0.5s; filter: saturate(0.94); }
+.portrait:hover img { transform: scale(1.045); filter: saturate(1.06); }
+
+/* --- 联系大标题：按语义分段，段内不断行 --- */
+.contact-big .cb-seg { white-space: nowrap; }
+.contact-big .cb-slash { color: var(--accent); padding: 0 0.18em; }
+
+/* --- 联系列表：悬停缩进 + 动作反馈 --- */
+.contact-list a, .contact-list button { transition: padding-left 0.4s var(--ease); }
+.contact-list a:hover, .contact-list button:hover { padding-left: 10px; }
+.contact-list .c-act { transition: color 0.3s, transform 0.4s var(--ease); }
+.contact-list a:hover .c-act, .contact-list button:hover .c-act { color: var(--accent); transform: translateX(-3px); }
+
+/* --- 页脚：超大描边拼音签名 --- */
+.footer-big {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9.5vw, 7.4rem);
+  line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 1px var(--line-strong);
+  padding: clamp(28px, 5vw, 56px) 0 10px;
+  white-space: nowrap; overflow: hidden; user-select: none;
+  transition: -webkit-text-stroke-color 0.5s;
+}
+.footer-big:hover { -webkit-text-stroke-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong)); }
+
+@media (max-width: 560px) {
+  .scroll-cue { margin-top: 40px; }
+  .sec-en { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-head::after { transform: none !important; }
+  .scroll-cue { animation: none !important; }
+  .scroll-cue i::after { animation: none !important; transform: none; }
+}

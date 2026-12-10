@@ -310,6 +310,7 @@
         media = '<img src="' + placeholderPoster(v) + '" alt="" />';
       }
 
+      var num = (idx < 9 ? '0' : '') + (idx + 1);
       return '<article class="card" data-id="' + esc(v.id) + '" style="--i:' + (idx % 6) + '">' +
         '<div class="card-media">' + media +
           '<span class="badge' + (v.category === 'ai' ? ' is-ai' : '') + '">' + esc(catLabel(v.category)) + '</span>' +
@@ -319,7 +320,7 @@
         '<div class="card-body">' +
           '<div><h3 class="card-title">' + esc(v.title) + '</h3>' +
           (v.desc ? '<p class="card-sub">' + esc(v.desc) + '</p>' : '') + '</div>' +
-          '<span class="card-meta">' + esc(v.year || '') + '</span>' +
+          '<span class="card-meta">' + num + (v.year ? ' · ' + esc(v.year) : '') + '</span>' +
         '</div>' +
         (state.admin ? '<div class="card-tools">' +
           '<button data-action="edit-video" data-id="' + esc(v.id) + '">编辑</button>' +
@@ -371,7 +372,11 @@
   function renderContact() {
     var p = state.profile, items = [];
     var big = $('.contact-big');
-    big.textContent = (p.intent || '').replace(/^求职意向[:：]\s*/, '') || '期待与优秀的团队同行。';
+    var bigText = (p.intent || '').replace(/^求职意向[:：]\s*/, '') || '期待与优秀的团队同行。';
+    // 按 / 分段，段内不断行，避免「视觉设计」被从中间拆开
+    big.innerHTML = bigText.split('/').map(function (s) {
+      return '<span class="cb-seg">' + esc(s.trim()) + '</span>';
+    }).join('<span class="cb-slash">/</span>');
     if (p.email) items.push({ label: 'Email', value: p.email, href: 'mailto:' + p.email, act: '发送邮件' });
     if (p.phone) items.push({ label: 'Phone', value: p.phone, href: 'tel:' + p.phone.replace(/[^\d+]/g, ''), act: '拨打电话' });
     if (p.wechat) items.push({ label: 'WeChat', value: p.wechat, copy: p.wechat, act: '复制' });

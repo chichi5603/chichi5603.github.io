@@ -12,7 +12,7 @@
 
   /* ---------- 入场：淡入上移 + 标题遮罩 ---------- */
   Motion.observe = function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.is-in), .mask:not(.is-in)'));
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.is-in), .mask:not(.is-in), .section-head:not(.is-in)'));
     if (!els.length) return;
     if (!('IntersectionObserver' in window) || reduced) {
       els.forEach(function (el) { el.classList.add('is-in'); });
@@ -43,6 +43,9 @@
       var y = window.scrollY || document.documentElement.scrollTop;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+
+      var cue = document.getElementById('scrollCue');
+      if (cue) cue.style.opacity = Math.max(0, 1 - y / 260).toFixed(2);
 
       if (!reduced && y < window.innerHeight * 1.4) {
         items.forEach(function (el) {
@@ -76,7 +79,7 @@
     function loop() {
       cx += (tx - cx) * 0.2;
       cy += (ty - cy) * 0.2;
-      var scale = ring.classList.contains('is-down') ? 0.7 : (ring.classList.contains('is-hover') ? 1.65 : 1);
+      var scale = ring.classList.contains('is-down') ? 0.7 : ring.classList.contains('is-play') ? 1 : (ring.classList.contains('is-hover') ? 1.65 : 1);
       ring.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) scale(' + scale + ')';
       raf = (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) ? requestAnimationFrame(loop) : null;
     }
@@ -96,9 +99,21 @@
 
     var HOVER_SEL = 'a, button, .card, .resume-card, .dropzone, .filter, input, textarea, select, [role="button"]';
     document.addEventListener('mouseover', function (e) {
+      if (e.target.closest('.card-media')) {
+        ring.classList.add('is-play');
+        ring.classList.remove('is-hover');
+        dot.classList.add('is-hide');
+        kick();
+        return;
+      }
       if (e.target.closest(HOVER_SEL)) { ring.classList.add('is-hover'); kick(); }
     });
     document.addEventListener('mouseout', function (e) {
+      if (e.target.closest('.card-media') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.card-media'))) {
+        ring.classList.remove('is-play');
+        dot.classList.remove('is-hide');
+        kick();
+      }
       if (e.target.closest(HOVER_SEL)) { ring.classList.remove('is-hover'); kick(); }
     });
     document.addEventListener('mousedown', function () { ring.classList.add('is-down'); kick(); });

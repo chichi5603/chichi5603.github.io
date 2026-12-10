@@ -20,7 +20,7 @@
 </div>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label">播放</span></div>
 <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
 <!-- 顶部导航 -->
@@ -64,6 +64,7 @@
         </a>
         <button class="btn btn-ghost magnetic" data-action="open-resume">查看简历</button>
       </div>
+      <div class="scroll-cue" id="scrollCue" aria-hidden="true"><i></i><span class="mono">Scroll</span></div>
     </div>
 
     <!-- 旋转徽章 -->
@@ -106,6 +107,7 @@
       <div class="section-head">
         <span class="index mono">01</span>
         <h2 class="mask">关于我</h2>
+        <span class="sec-en mono" aria-hidden="true">About</span>
         <button class="admin-only edit-chip" data-action="edit-profile">编辑资料</button>
       </div>
 
@@ -145,6 +147,7 @@
       <div class="section-head">
         <span class="index mono">02</span>
         <h2 class="mask">视频作品</h2>
+        <span class="sec-en mono" aria-hidden="true">Selected Works</span>
         <span class="count mono" id="workCount">0</span>
       </div>
 
@@ -174,6 +177,7 @@
       <div class="section-head">
         <span class="index mono">03</span>
         <h2 class="mask">联系</h2>
+        <span class="sec-en mono" aria-hidden="true">Contact</span>
       </div>
       <div class="contact-grid">
         <div class="contact-lead reveal">
@@ -186,6 +190,7 @@
 </main>
 
 <footer class="footer">
+  <div class="wrap"><div class="footer-big" data-bind="pinyin" aria-hidden="true"></div></div>
   <div class="wrap footer-inner">
     <span class="mono">© <span id="year"></span> <span data-bind="name">姓名</span></span>
     <div class="footer-tools">
