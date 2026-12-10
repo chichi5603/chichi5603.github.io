@@ -858,3 +858,87 @@ video::-webkit-media-controls-panel .download-button { display: none !important;
   .scroll-cue { animation: none !important; }
   .scroll-cue i::after { animation: none !important; transform: none; }
 }
+
+
+/* =========================================================
+ * v3/v4：滚动双向入场/出场 + 关于区紧凑网格
+ * ========================================================= */
+
+/* --- 出场方向：从上方离开向上收起，从下方离开向下落回 --- */
+.reveal.is-up:not(.is-in) { transform: translateY(-26px); }
+.mask.is-up:not(.is-in) .mask-inner { transform: translateY(-110%); }
+.section-head.is-up::after { transform-origin: right; }
+
+/* 卡片改为滚动驱动（替代一次性入场动画） */
+.card { animation: none; }
+
+/* --- 关于区 v4：基本信息保持原样；简介/技能压缩为紧凑网格 --- */
+
+/* 简介合成一条时：整段排版 + 金色侧线 */
+.bio p.bio-single {
+  position: relative; margin-top: 22px; padding-left: 18px;
+  font-size: 0.98rem; line-height: 1.95; color: var(--text-dim);
+}
+.bio p.bio-single::before {
+  content: ""; position: absolute; left: 0; top: 0.35em; bottom: 0.35em;
+  width: 2px; height: auto; margin: 0; border: 0; border-radius: 0;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+.bio p.bio-single::after { content: none; }
+.bio p.bio-single:hover::before {
+  border: 0; background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+/* 简介要点：编号能力卡片，双列自适应 */
+.bio-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px; margin-top: 24px;
+}
+.bio-point {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-elev) 55%, transparent);
+  transition: border-color 0.3s, transform 0.45s var(--ease), background 0.3s;
+}
+.bio-point:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  transform: translateY(-2px);
+  background: var(--bg-elev);
+}
+.bp-num { flex: none; color: var(--accent); font-size: 0.66rem; letter-spacing: 0.12em; padding-top: 0.42em; }
+.bio-point p { font-size: 0.9rem; line-height: 1.7; color: var(--text-dim); }
+.bio-point:hover p { color: var(--text); }
+
+/* 技能：编号小徽章网格，三列（窄屏两列） */
+.skills.skill-tiles {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px; border-top: 0;
+}
+.skill-tiles li {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 11px 14px; font-size: 0.88rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  transition: border-color 0.3s, transform 0.4s var(--ease);
+}
+.skill-tiles li::after { display: none; }
+.skill-tiles li span { color: var(--accent); }
+.skill-tiles li:hover {
+  padding-left: 14px;
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  transform: translateY(-2px);
+}
+.skill-tiles li:hover span { color: var(--accent); }
+
+/* 关于区内部间距收紧 */
+#about .block { margin-top: 34px; }
+#about .block-title { margin-bottom: 14px; }
+
+@media (max-width: 900px) {
+  .skills.skill-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal.is-up:not(.is-in) { transform: none; }
+  .mask.is-up:not(.is-in) .mask-inner { transform: none !important; }
+}

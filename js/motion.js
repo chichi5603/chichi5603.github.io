@@ -10,7 +10,8 @@
 
   var Motion = {};
 
-  /* ---------- 入场：淡入上移 + 标题遮罩 ---------- */
+  /* ---------- 入场/出场：可重触发，方向感知 ---------- */
+  var io = null;
   Motion.observe = function () {
     var els = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.is-in), .mask:not(.is-in), .section-head:not(.is-in)'));
     if (!els.length) return;
@@ -18,17 +19,30 @@
       els.forEach(function (el) { el.classList.add('is-in'); });
       return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var el = en.target;
+          if (en.isIntersecting) {
+            el.classList.add('is-in');
+            el.classList.remove('is-up');
+          } else {
+            // 出场：从上方离开向上收起，从下方离开向下落回
+            el.classList.toggle('is-up', en.boundingClientRect.top < 0);
+            el.classList.remove('is-in');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }
 
     els.forEach(function (el, i) {
       if (el.classList.contains('mask') && !el.querySelector('.mask-inner')) {
         el.innerHTML = '<span class="mask-inner">' + el.innerHTML + '</span>';
       }
-      if (el.classList.contains('reveal')) el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+      if (el.classList.contains('reveal') && !el.dataset.delaySet) {
+        el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+        el.dataset.delaySet = '1';
+      }
       io.observe(el);
     });
   };
@@ -46,6 +60,14 @@
 
       var cue = document.getElementById('scrollCue');
       if (cue) cue.style.opacity = Math.max(0, 1 - y / 260).toFixed(2);
+
+      // 首屏内容随滚动淡出下沉，回滚时恢复
+      var heroInner = document.querySelector('.hero-inner');
+      if (heroInner && !reduced) {
+        var p = Math.min(y / (window.innerHeight * 0.65), 1);
+        heroInner.style.opacity = (1 - p).toFixed(2);
+        heroInner.style.transform = 'translate3d(0,' + (y * 0.16).toFixed(1) + 'px,0)';
+      }
 
       if (!reduced && y < window.innerHeight * 1.4) {
         items.forEach(function (el) {

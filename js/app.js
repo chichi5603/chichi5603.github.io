@@ -246,13 +246,16 @@
   function renderAbout() {
     var p = state.profile;
 
+    // 简介：首句保留导语样式，其余作编号能力卡片（紧凑双列）
+    var bioArr = p.bio || [];
+
     // 头像
     var portrait = $('#portrait');
     if (p.avatar) {
-      portrait.className = 'portrait';
+      portrait.className = 'portrait reveal';
       portrait.innerHTML = '<img src="' + esc(p.avatar) + '" alt="' + esc(p.name) + '" />';
     } else {
-      portrait.className = 'portrait is-empty';
+      portrait.className = 'portrait is-empty reveal';
       portrait.innerHTML = 'PHOTO<br/>照片可上传';
     }
 
@@ -266,8 +269,18 @@
       return '<div class="reveal" style="--i:' + i + '"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
     }).join('');
 
-    // 简介
-    $('#bio').innerHTML = (p.bio || []).map(function (t, i) { return '<p class="reveal" style="--i:' + i + '">' + esc(t) + '</p>'; }).join('');
+    // 简介（首句作导语；其余合成一条时用整段排版，多条时才用卡片网格）
+    var leadHtml = bioArr.length ? '<p class="reveal">' + esc(bioArr[0]) + '</p>' : '';
+    var rest = bioArr.slice(1);
+    var bodyHtml = '';
+    if (rest.length === 1) {
+      bodyHtml = '<p class="bio-single reveal">' + esc(rest[0]) + '</p>';
+    } else if (rest.length > 1) {
+      bodyHtml = '<div class="bio-grid">' + rest.map(function (t, i) {
+        return '<div class="bio-point reveal" style="--i:' + i + '"><span class="bp-num mono">' + (i < 9 ? '0' : '') + (i + 1) + '</span><p>' + esc(t) + '</p></div>';
+      }).join('') + '</div>';
+    }
+    $('#bio').innerHTML = leadHtml + bodyHtml;
 
     // 技能（编号列表）
     $('#skills').innerHTML = (p.skills || []).map(function (s, i) {
@@ -311,7 +324,7 @@
       }
 
       var num = (idx < 9 ? '0' : '') + (idx + 1);
-      return '<article class="card" data-id="' + esc(v.id) + '" style="--i:' + (idx % 6) + '">' +
+      return '<article class="card reveal" data-id="' + esc(v.id) + '" style="--i:' + (idx % 6) + '">' +
         '<div class="card-media">' + media +
           '<span class="badge' + (v.category === 'ai' ? ' is-ai' : '') + '">' + esc(catLabel(v.category)) + '</span>' +
           (v.duration ? '<span class="dur">' + fmtDuration(v.duration) + '</span>' : '') +
@@ -341,6 +354,9 @@
       });
       card.addEventListener('mouseleave', function () { video.pause(); });
     });
+
+    // 新渲染的卡片接入滚动入场/出场
+    if (window.Motion) window.Motion.observe();
   }
 
   // 无封面时的占位图（按分类生成柔和渐变）
